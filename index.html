@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MONTEROW APPAREL — Tailored for the Modern Standard</title>
+<meta name="description" content="Monterow Apparel: contemporary Indian menswear. Pan-India dispatch, WhatsApp ordering, wholesale and franchise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--bg:#09090B;--card:#121215;--line:rgba(255,255,255,.08);--ink:#F5F5F3;--ash:#A1A1AA;--gold:#C8A96A}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.55}
+.serif{font-family:'Cormorant Garamond',serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:var(--ink);background:#0d0d10;border:1px solid var(--line);border-radius:10px;padding:13px 14px;width:100%;min-height:48px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .2s,background .2s}
+.btn:active{transform:scale(.97)}
+.gold{background:var(--gold);color:#17120a}.gold:hover{background:#d8bb7e}
+.ghost{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);backdrop-filter:blur(10px)}
+.ghost:hover{border-color:var(--gold)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0);transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+header.s{background:rgba(9,9,11,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:26px;font-weight:600;letter-spacing:.14em}
+.links{display:none;gap:30px;font-size:14px;color:var(--ash)}.links a:hover{color:var(--ink)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative}.ib:hover{background:rgba(255,255,255,.08)}
+.badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:#17120a;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+#sbar{max-height:0;overflow:hidden;transition:max-height .3s}#sbar.o{max-height:80px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 40px;overflow:hidden;background:linear-gradient(135deg,#1a1712,#09090B 60%)}
+.hero .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=70') center/cover;will-change:transform}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,9,11,.55),rgba(9,9,11,.35) 35%,rgba(9,9,11,.95))}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.tag{display:inline-block;border:1px solid rgba(200,169,106,.5);color:var(--gold);font-size:11px;letter-spacing:.2em;padding:7px 14px;border-radius:999px;background:rgba(9,9,11,.5)}
+h1{font-size:clamp(46px,12vw,112px);line-height:.95;font-weight:500;margin:20px 0 18px;max-width:900px}
+h1 span{display:block;overflow:hidden}h1 em{font-style:italic;color:var(--gold)}
+.strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:38px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ash)}
+.strip i{color:var(--gold);width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+.mq{border-block:1px solid var(--line);background:#0c0c0f;overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;animation:mq 28s linear infinite;will-change:transform}
+.mq span{padding:16px 28px;font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:72px 0}
+h2{font-size:clamp(34px,7vw,56px);line-height:1.05;font-weight:500;margin:0 0 12px}
+.sub{color:var(--ash);max-width:520px;margin:0 0 28px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--ash);font-size:13px;font-weight:500;transition:.25s}
+.pill.a{background:var(--gold);border-color:var(--gold);color:#17120a}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,#26231c,#121215)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.card:hover .ph img{transform:scale(1.07)}
+.ph .nm{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;color:rgba(200,169,106,.4);z-index:0}
+.ph img{position:relative;z-index:1}
+.chip{position:absolute;top:10px;left:10px;z-index:2;font-size:10px;letter-spacing:.14em;font-weight:700;background:var(--gold);color:#17120a;padding:5px 9px;border-radius:999px}
+.ci{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ci h3{margin:0;font-size:14px;font-weight:600;line-height:1.3}
+.fab{font-size:12px;color:var(--ash)}
+.pr{font-weight:700;font-size:16px}
+.sz{display:flex;gap:6px;flex-wrap:wrap}
+.sz button{min-width:40px;height:40px;border:1px solid var(--line);border-radius:10px;font-size:12px;font-weight:600;color:var(--ash)}
+.sz button.a{border-color:var(--gold);color:var(--gold);background:rgba(200,169,106,.1)}
+.ca{display:grid;gap:8px;margin-top:auto;padding-top:6px}
+.ca .btn{min-height:44px;font-size:13px;padding:0 12px;border-radius:12px}
+.wa{background:#1f8f4e;color:#fff}.wa:hover{background:#25a35a}
+.none{grid-column:1/-1;text-align:center;color:var(--ash);padding:40px 0}
+.feat{display:grid;gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.f i{color:var(--gold);width:28px;height:28px;margin-bottom:16px}
+.f h3{font-size:26px;margin:0 0 8px;font-weight:600}.f p{margin:0;color:var(--ash);font-size:14px}
+.b2b{background:radial-gradient(900px 400px at 85% 0,rgba(200,169,106,.14),transparent),#0c0c0f;border-block:1px solid rgba(200,169,106,.25)}
+.b2g{display:grid;gap:30px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:22px;max-width:100%}
+.tabs button{padding:0 16px;min-height:42px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ash)}
+.tabs button.a{background:var(--gold);color:#17120a}
+.pt{display:none;list-style:none;padding:0;margin:0;gap:14px}.pt.a{display:grid}
+.pt li{display:flex;gap:12px;color:var(--ash);font-size:14px}.pt li b{color:var(--ink);display:block;font-size:15px}
+.pt i{color:var(--gold);flex:none;width:20px;height:20px;margin-top:2px}
+.form{background:var(--card);border:1px solid rgba(200,169,106,.3);border-radius:18px;padding:22px;display:grid;gap:12px}
+.form label{font-size:12px;color:var(--ash);display:grid;gap:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.br button{min-height:46px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--ash)}
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg .a,.br .a{border-color:var(--gold);color:var(--gold);background:rgba(200,169,106,.1)}
+.vip{text-align:center;max-width:620px;margin:0 auto}
+.vf{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+footer{border-top:1px solid var(--line);padding:50px 0 30px;font-size:14px;color:var(--ash)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.fg h4{color:var(--ink);margin:0 0 12px;font-size:14px}.fg a{display:block;padding:5px 0}.fg a:hover{color:var(--gold)}
+.hire{border:1px solid rgba(200,169,106,.3);color:var(--gold);padding:12px 14px;border-radius:12px;margin-top:10px;font-size:13px}
+.cr{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:80}
+.ov.o{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;bottom:0;width:min(440px,100%);background:#0e0e11;z-index:90;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.22,.8,.2,1);padding-top:env(safe-area-inset-top,0)}
+.dr.r{right:0;transform:translateX(100%);border-left:1px solid var(--line)}
+.dr.l{left:0;transform:translateX(-100%);border-right:1px solid var(--line)}
+.dr.o{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:26px;font-weight:600}
+.db{flex:1;overflow-y:auto;padding:18px 20px;-webkit-overflow-scrolling:touch}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0));border-top:1px solid var(--line);display:grid;gap:10px;background:#0e0e11}
+.ml a{display:block;font-size:34px;padding:12px 0;border-bottom:1px solid var(--line)}
+.it{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .t{width:64px;height:80px;border-radius:10px;background:linear-gradient(160deg,#26231c,#121215) center/cover}
+.it h4{margin:0;font-size:14px}.it small{color:var(--ash)}
+.q{display:flex;align-items:center;gap:6px;margin-top:8px}
+.q button{width:36px;height:36px;border:1px solid var(--line);border-radius:50%}
+.q .rm{margin-left:auto;width:auto;border:0;color:var(--ash);font-size:12px;text-decoration:underline}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 18px}.bar div{height:100%;background:var(--gold);width:0;transition:width .5s}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.md{position:fixed;left:50%;top:50%;z-index:95;width:min(880px,calc(100% - 24px));max-height:calc(100% - 24px);overflow-y:auto;background:#0e0e11;border:1px solid var(--line);border-radius:20px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.4s cubic-bezier(.22,.8,.2,1)}
+.md.o{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.mg{display:grid}
+.mg .ph{aspect-ratio:4/4;cursor:default;border-radius:0}
+.mi{padding:22px;display:grid;gap:12px;align-content:start}
+.mi h3{font-size:32px;margin:0;font-weight:600;line-height:1.1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--gold)}
+.hid{display:none}
+.mrp{color:var(--ash);font-weight:400;font-size:13px;margin-right:6px}
+.off{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;background:rgba(220,38,67,.16);color:#ff6b86;border:1px solid rgba(220,38,67,.4);padding:3px 8px;border-radius:999px;vertical-align:2px}
+.ethos{padding:80px 0}.ethos .wrap{max-width:820px;text-align:center;border-block:1px solid rgba(200,169,106,.35);padding-block:56px}
+.ethos blockquote{margin:22px 0 0;font-size:clamp(24px,5vw,38px);line-height:1.3;font-style:italic;font-weight:500}
+.ethos blockquote span{display:block;margin-bottom:10px}
+.sg{display:grid;grid-template-columns:1fr;gap:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:10px;align-content:start}
+.sc h3{margin:0;font-size:26px;font-weight:600;line-height:1.1}.sc p{margin:0;color:var(--ash);font-size:14px}
+.sbd{justify-self:start;font-size:11px;color:var(--gold);border:1px solid rgba(200,169,106,.4);padding:5px 10px;border-radius:999px}
+.sh{font-size:12px;color:var(--ash);display:flex;gap:6px;align-items:center}
+.sh i{width:14px;height:14px;color:var(--gold)}
+.cta2{margin-top:22px;border:1px solid rgba(200,169,106,.4);background:linear-gradient(120deg,rgba(200,169,106,.14),transparent);border-radius:18px;padding:26px;display:grid;gap:16px;align-items:center}
+.cta2 h3{margin:0;font-size:clamp(26px,5vw,34px);font-weight:600;line-height:1.1}.cta2 p{margin:6px 0 0;color:var(--ash);font-size:14px}
+.pc{display:flex;gap:8px;margin-top:16px}.pc input{flex:1}.pc .btn{min-height:48px;padding:0 18px;border-radius:10px}
+.hint{font-size:12px;color:var(--ash);margin-top:6px}
+.dl{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#ff9db0}
+.dl button{color:var(--ash);text-decoration:underline;font-size:12px;min-height:32px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);background:var(--ink);color:#111;padding:13px 20px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.35s;z-index:120;max-width:calc(100% - 32px)}
+.toast.o{opacity:1;transform:translate(-50%,0)}
+.ok{text-align:center;padding:40px 10px}.ok i{width:48px;height:48px;color:var(--gold)}
+@media(min-width:768px){.sg{grid-template-columns:1fr 1fr}.cta2{grid-template-columns:1fr auto}.links{display:flex}.mb{display:none!important}.grid{grid-template-columns:repeat(3,1fr);gap:20px}.feat{grid-template-columns:repeat(3,1fr)}.b2g{grid-template-columns:1.1fr .9fr;align-items:start}.mg{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1.4fr 1fr 1fr 1fr}.vf{flex-direction:row}.vf .btn{flex:none}.ca{grid-template-columns:1fr 1fr}}
+@media(min-width:1100px){.sg{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <div class="wrap">
+    <div class="nav">
+      <button class="ib mb" id="mnu" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <a href="#top" class="logo serif">MONTEROW</a>
+      <nav class="links"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#stores">Stores</a><a href="#partner">Wholesale &amp; Franchise</a></nav>
+      <div style="display:flex">
+        <button class="ib" id="srch" aria-label="Search"><i data-lucide="search"></i></button>
+        <button class="ib" id="bagb" aria-label="Open bag"><i data-lucide="shopping-bag"></i><span class="badge hid" id="cnt">0</span></button>
+      </div>
+    </div>
+    <div id="sbar"><input id="sq" type="search" placeholder="Search shirts, tees, cargos…" style="margin-bottom:12px"></div>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="bg" id="hbg"></div>
+  <div class="wrap">
+    <span class="tag" id="htag">AUTUMN / WINTER COLLECTION</span>
+    <h1 class="serif" id="h1"><span><b style="font-weight:500;display:block">Tailored for</b></span><span><b style="font-weight:500;display:block">the <em>Modern</em></b></span><span><b style="font-weight:500;display:block">Standard.</b></span></h1>
+    <p class="sub" id="hp" style="font-size:16px">Structured overshirts, heavyweight tees and tailored bottoms. Made in India, shipped across the country.</p>
+    <div id="hc" style="display:flex;flex-wrap:wrap;gap:12px">
+      <a class="btn gold" href="#shop">Shop Collection</a>
+      <a class="btn ghost" href="#partner">Franchise &amp; Wholesale</a>
+    </div>
+    <div class="strip" id="hs">
+      <span><i data-lucide="truck"></i>Pan-India Delivery</span>
+      <span><i data-lucide="message-circle"></i>Instant WhatsApp Order</span>
+      <span><i data-lucide="store"></i>B2B &amp; Franchise Ready</span>
+    </div>
+  </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<section id="shop">
+  <div class="wrap">
+    <h2 class="serif rv">The Catalog</h2>
+    <p class="sub rv">Pick a size, add to bag, or order directly on WhatsApp in one tap.</p>
+    <div class="pills" id="pills"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="collections" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="serif rv">Built to a Standard</h2>
+    <p class="sub rv">What sets Monterow apart, from the loom to your doorstep.</p>
+    <div class="feat">
+      <div class="f rv"><i data-lucide="layers"></i><h3 class="serif">Signature Heavyweight Fabrics</h3><p>280 GSM cotton, washed linen and brushed knits chosen to hold their shape wash after wash.</p></div>
+      <div class="f rv"><i data-lucide="ruler"></i><h3 class="serif">Precision Contemporary Fit</h3><p>Patterns cut for the Indian frame: a clean shoulder, a relaxed drape and true-to-chart sizing.</p></div>
+      <div class="f rv"><i data-lucide="package-check"></i><h3 class="serif">Omnichannel Retail &amp; Pan-India Dispatch</h3><p>Online, in store and through partners. Orders leave our warehouse within 48 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ethos"><div class="wrap rv"><h2 class="serif">The Monterow Ethos</h2><blockquote class="serif"><span>Contemporary Indian craftsmanship, cut with care.</span><span>A precise fit that sits true on the shoulder and falls clean.</span><span>Modern tailoring, made accessible.</span></blockquote></div></section>
+
+<section id="stores">
+  <div class="wrap">
+    <h2 class="serif rv">Retail Presence &amp; Branches</h2>
+    <p class="sub rv">How Monterow reaches you: our own stores, trusted dealers and new franchise territories.</p>
+    <div class="pills" id="spills"><button class="pill a" data-s="All Locations">All Locations</button><button class="pill" data-s="Flagship Retail">Flagship Retail</button><button class="pill" data-s="Authorized Dealers">Authorized Dealers</button><button class="pill" data-s="Upcoming Franchise Hubs">Upcoming Franchise Hubs</button></div>
+    <div class="sg" id="sgrid"></div>
+    <div class="cta2 rv"><div><h3 class="serif">Want to bring MONTEROW to your city?</h3><p>Tell us your city and budget. Our leadership team will respond on WhatsApp.</p></div><a class="btn gold" id="fapply" href="#partner">Apply for Franchise →</a></div>
+  </div>
+</section>
+
+<section id="partner" class="b2b">
+  <div class="wrap b2g">
+    <div class="rv">
+      <h2 class="serif">Grow with Monterow</h2>
+      <p class="sub">Whether you stock the label or open a store under it, you work directly with our leadership team.</p>
+      <div class="tabs" role="tablist"><button class="a" data-t="0">Wholesale &amp; Dealer</button><button data-t="1">Retail Franchise</button></div>
+      <ul class="pt a">
+        <li><i data-lucide="factory"></i><span><b>Factory-direct margins</b>Buy at source pricing with no middlemen.</span></li>
+        <li><i data-lucide="boxes"></i><span><b>Low MOQ starter packs</b>Test the range with a small first order.</span></li>
+        <li><i data-lucide="refresh-cw"></i><span><b>Fast restock cycles</b>Fast sellers are replenished within days.</span></li>
+        <li><i data-lucide="map"></i><span><b>Regional territory support</b>Protected areas and dedicated account managers.</span></li>
+      </ul>
+      <ul class="pt">
+        <li><i data-lucide="armchair"></i><span><b>Turnkey store aesthetics</b>Our full interior design, ready to install.</span></li>
+        <li><i data-lucide="shirt"></i><span><b>Visual merchandising support</b>Display plans, signage and seasonal styling guides.</span></li>
+        <li><i data-lucide="database"></i><span><b>Centralized inventory</b>One system tracks stock across every store.</span></li>
+        <li><i data-lucide="trending-up"></i><span><b>Scalable ROI model</b>A clear payback plan, shared before you commit.</span></li>
+      </ul>
+    </div>
+    <form class="form rv" id="bf" onsubmit="return false">
+      <h3 class="serif" style="font-size:30px;margin:0">Partner Inquiry</h3>
+      <label>Partnership type<div class="seg" id="ptype"><button type="button" class="a">Wholesale / Dealer</button><button type="button">Exclusive Franchise</button></div></label>
+      <label>Investment / order bracket<div class="br" id="pbr"><button type="button" class="a">₹2L–₹5L</button><button type="button">₹5L–₹15L</button><button type="button">₹15L+</button></div></label>
+      <label>Your name<input id="bn" placeholder="Full name" autocomplete="name"></label>
+      <label>City<input id="bc" placeholder="City" autocomplete="address-level2"></label>
+      <button type="submit" class="btn wa" id="bsend"><i data-lucide="message-circle"></i>Connect with Leadership on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap vip rv">
+    <h2 class="serif">VIP Drop Club</h2>
+    <p class="sub" style="margin-inline:auto">Get early access to new drops and restocks. No spam.</p>
+    <div id="vbox"><form class="vf" id="vf" onsubmit="return false"><input id="ve" placeholder="Email or WhatsApp number" aria-label="Email or WhatsApp number"><button class="btn gold" type="submit">Join the Club</button></form></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div style="grid-column:1/-1"><div class="logo serif" style="color:var(--ink)">MONTEROW</div><p style="max-width:300px">Contemporary Indian menswear, built for retail, wholesale and franchise.</p></div>
+      <div><h4>Shop</h4><a href="#shop" data-f="Overshirts">Overshirts</a><a href="#shop" data-f="Tailored Shirts">Tailored Shirts</a><a href="#shop" data-f="Heavyweight Tees">Heavyweight Tees</a><a href="#shop" data-f="Co-ords & Bottoms">Co-ords &amp; Bottoms</a></div>
+      <div><h4>Partners</h4><a href="#partner">Wholesale</a><a href="#partner">Franchise</a><a href="https://wa.me/919424390170" target="_blank" rel="noopener">Contact leadership</a></div>
+      <div><h4>Careers</h4><div class="hire">Now Hiring: Wholesale &amp; Distribution Managers</div></div>
+    </div>
+    <div class="cr"><span>© 2026 Monterow Apparel. All rights reserved.</span><span>Concept Digital Flagship crafted by Viorem Tech</span></div>
+  </div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr l" id="menu" aria-label="Menu"><div class="dh"><h3 class="serif">MONTEROW</h3><button class="ib" data-close aria-label="Close"><i data-lucide="x"></i></button></div><nav class="db ml"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#stores">Stores</a><a href="#partner">Wholesale &amp; Franchise</a></nav></aside>
+<aside class="dr r" id="cart" aria-label="Shopping bag"><div class="dh"><h3 class="serif">Your Bag</h3><button class="ib" data-close aria-label="Close"><i data-lucide="x"></i></button></div><div class="db" id="cb"></div><div class="df" id="cf"></div></aside>
+<div class="md" id="qv" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const WA='919424390170',FREE=2999;
+const P=[
+{id:1,n:'Obsidian Structured Overshirt',c:'Overshirts',p:4299,t:'BESTSELLER',f:'Heavy cotton twill, 320 GSM',mrp:5299,im:'photo-1596755094514-f87e34085b2c'},
+{id:2,n:'Bespoke Linen Resort Shirt',c:'Tailored Shirts',p:2499,t:'NEW DROP',f:'100% washed European linen',mrp:3199,im:'photo-1602810318383-e386cc2a3ccf'},
+{id:3,n:'280 GSM Heavyweight Box Tee',c:'Heavyweight Tees',p:1499,t:'BESTSELLER',f:'Combed cotton, boxy fit, 280 GSM',im:'photo-1521572163474-6864f9cf17ab'},
+{id:4,n:'Monochrome Tailored Cargo',c:'Co-ords & Bottoms',p:3299,t:'NEW DROP',f:'Cotton-stretch twill, tapered leg',mrp:3999,im:'photo-1624378439575-d8705ad7ae80'},
+{id:5,n:'Midnight Knit Polo',c:'Tailored Shirts',p:2799,t:'LIMITED',f:'Merino-blend fine knit',im:'photo-1618354691373-d851c5c3a990'},
+{id:6,n:'Slate Quilted Overshirt',c:'Overshirts',p:3999,t:'LIMITED',f:'Quilted poly-cotton, matte finish',im:'photo-1591047139829-d91aecb6caea'},
+{id:7,n:'Ivory Mandarin Collar Shirt',c:'Tailored Shirts',p:1999,t:'NEW DROP',f:'Poplin cotton, 120s two-ply',im:'photo-1598033129183-c4f50c736f10'},
+{id:8,n:'Charcoal Co-ord Set',c:'Co-ords & Bottoms',p:3899,t:'BESTSELLER',f:'Textured cotton-viscose blend',mrp:4899,im:'photo-1489987707025-afc232f7ea0f'}];
+const CATS=['All','Overshirts','Tailored Shirts','Heavyweight Tees','Co-ords & Bottoms'];
+const SZ=['S','M','L','XL','XXL'];
+const GUIDE=[['S',38,26],['M',40,27],['L',42,28],['XL',44,29],['XXL',46,30]];
+let cat='All',q='',cart=[],sel={},cur=null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const img=(p,w)=>`https://images.unsplash.com/${p.im}?auto=format&fit=crop&w=${w}&q=70`;
+const icons=()=>{try{window.lucide&&lucide.createIcons()}catch(e){}};
+const pr=(p,big)=>`<div class="pr" ${big?'style="font-size:22px"':''}>${p.mrp?`<s class="mrp">${inr(p.mrp)}</s>`:''}${inr(p.p)}${p.mrp?`<span class="off">${Math.round((1-p.p/p.mrp)*100)}% OFF</span>`:''}</div>`;
+const photo=(p,w,click)=>`<div class="ph" ${click?`data-qv="${p.id}"`:''}><div class="nm serif">M</div><img src="${img(p,w)}" alt="${p.n}" loading="lazy" onerror="this.style.display='none'"><span class="chip">${p.t}</span></div>`;
+const waOpen=t=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('o');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('o'),2200)};
+
+// marquee
+const mt='NEW SEASON DROP • PAN-INDIA DISPATCH • 1-TAP WHATSAPP CHECKOUT • FRANCHISE & WHOLESALE OPEN • ';
+$('#mqi').innerHTML=(`<span>${mt}</span>`).repeat(8);
+
+// catalog
+$('#pills').innerHTML=CATS.map(c=>`<button class="pill ${c==='All'?'a':''}" data-c="${c}">${c}</button>`).join('');
+function render(){
+  const l=P.filter(p=>(cat==='All'||p.c===cat)&&(p.n+p.c+p.f).toLowerCase().includes(q));
+  $('#grid').innerHTML=l.length?l.map(p=>{const s=sel[p.id]||'M';return `<article class="card">${photo(p,600,1)}<div class="ci"><h3>${p.n}</h3><div class="fab">${p.f}</div>${pr(p)}
+  <div class="sz" data-id="${p.id}">${SZ.slice(0,4).map(z=>`<button class="${z===s?'a':''}" data-z="${z}" aria-label="Size ${z}">${z}</button>`).join('')}</div>
+  <div class="ca"><button class="btn gold" data-add="${p.id}"><i data-lucide="shopping-bag" style="width:16px"></i>Add to Bag</button><button class="btn wa" data-wa="${p.id}"><i data-lucide="message-circle" style="width:16px"></i>1-Tap WhatsApp Order</button></div></div></article>`}).join(''):'<div class="none">No pieces match your search. Try another word or clear the filter.</div>';
+  icons();
+}
+render();
+$('#pills').onclick=e=>{const b=e.target.closest('.pill');if(!b)return;cat=b.dataset.c;$$('#pills .pill').forEach(x=>x.classList.toggle('a',x===b));render()};
+$('#sq').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$('#sq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#sq').blur();$('#shop').scrollIntoView({behavior:'smooth'})}};
+$('#srch').onclick=()=>{$('#sbar').classList.toggle('o');if($('#sbar').classList.contains('o'))setTimeout(()=>$('#sq').focus(),200)};
+const byId=id=>P.find(p=>p.id==id);
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]');
+  if(z){const id=z.parentElement.dataset.id;sel[id]=z.dataset.z;$$(`[data-id="${id}"] button`).forEach(b=>b.classList.toggle('a',b===z));return}
+  const a=e.target.closest('[data-add]');if(a){add(byId(a.dataset.add),sel[a.dataset.add]||'M');return}
+  const w=e.target.closest('[data-wa]');if(w){const p=byId(w.dataset.wa);waOpen(`Hi Monterow! I'd like to order:\n\n${p.n}\nSize: ${sel[p.id]||'M'}\nPrice: ${inr(p.p)}\n\nPlease confirm availability and delivery details.`);return}
+  const v=e.target.closest('[data-qv]');if(v){openQV(byId(v.dataset.qv));return}
+  const f=e.target.closest('[data-f]');if(f){const b=$$('#pills .pill').find(x=>x.dataset.c===f.dataset.f);b&&b.click()}
+  if(e.target.closest('[data-close]')||e.target===$('#ov'))closeAll();
+  if(e.target.closest('.ml a')){closeAll()}
+});
+
+// drawers
+const ov=$('#ov');
+function openD(el){closeAll(true);el.classList.add('o');ov.classList.add('o');document.body.style.overflow='hidden'}
+function closeAll(keep){$$('.dr,.md').forEach(x=>x.classList.remove('o'));if(!keep){ov.classList.remove('o');document.body.style.overflow=''}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+$('#mnu').onclick=()=>openD($('#menu'));
+$('#bagb').onclick=()=>{renderCart();openD($('#cart'))};
+
+// quick view
+function openQV(p){
+  cur=p;const s=sel[p.id]||'M';
+  $('#qv').innerHTML=`<div class="mg">${photo(p,900,0)}<div class="mi">
+  <button class="ib" data-close aria-label="Close" style="position:absolute;right:10px;top:10px;z-index:3;background:rgba(9,9,11,.7)"><i data-lucide="x"></i></button>
+  <h3 class="serif">${p.n}</h3>${pr(p,1)}<div class="fab">${p.f} · ${p.c}</div>
+  <div class="tabs" style="margin:0"><button class="a" data-qt="d">Details</button><button data-qt="g">Size Guide</button></div>
+  <div id="qd"><div class="sz" id="qs" data-id="${p.id}">${SZ.map(z=>`<button class="${z===s?'a':''}" data-z="${z}">${z}</button>`).join('')}</div>
+  <p class="fab" style="margin:14px 0 0">Free Pan-India express shipping above ${inr(FREE)}. Dispatch within 48 hours.</p></div>
+  <div id="qg" class="hid"><table><tr><th>Size</th><th>Chest (in)</th><th>Length (in)</th></tr>${GUIDE.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table><p class="fab">Measured flat. Between sizes? Choose the larger for a relaxed fit.</p></div>
+  <button class="btn gold" id="qa"><i data-lucide="shopping-bag" style="width:16px"></i>Add to Bag</button>
+  <button class="btn wa" id="qw"><i data-lucide="message-circle" style="width:16px"></i>1-Tap WhatsApp Order</button></div></div>`;
+  icons();openD($('#qv'));
+  $$('#qv [data-qt]').forEach(b=>b.onclick=()=>{$$('#qv [data-qt]').forEach(x=>x.classList.toggle('a',x===b));$('#qd').classList.toggle('hid',b.dataset.qt!=='d');$('#qg').classList.toggle('hid',b.dataset.qt!=='g')});
+  $('#qa').onclick=()=>{add(p,sel[p.id]||'M');closeAll()};
+  $('#qw').onclick=()=>waOpen(`Hi Monterow! I'd like to order:\n\n${p.n}\nSize: ${sel[p.id]||'M'}\nPrice: ${inr(p.p)}\n\nPlease confirm availability and delivery details.`);
+}
+// sizes inside quick view should also sync card
+document.addEventListener('click',e=>{const z=e.target.closest('#qv [data-z]');if(z&&cur)render()});
+
+// cart
+function add(p,s){const i=cart.find(x=>x.id===p.id&&x.s===s);i?i.q++:cart.push({id:p.id,s,q:1});upd();toast(`${p.n} (${s}) added to bag`)}
+const sub=()=>cart.reduce((a,i)=>a+byId(i.id).p*i.q,0);
+function upd(){const n=cart.reduce((a,i)=>a+i.q,0),b=$('#cnt');b.textContent=n;b.classList.toggle('hid',!n);if($('#cart').classList.contains('o'))renderCart()}
+let info={n:'',c:''},promo=null;
+const disc=()=>promo?Math.round(sub()*.1):0;
+function renderCart(){
+  const cb=$('#cb'),cf=$('#cf');
+  if(!cart.length){cb.innerHTML='<div class="ok"><i data-lucide="shopping-bag"></i><p style="color:var(--ash)">Your bag is empty. Add a piece from the catalog to start.</p></div>';cf.innerHTML='<button class="btn gold" data-close>Continue Shopping</button>';icons();return}
+  const s=sub(),d=disc(),pct=Math.min(100,s/FREE*100);
+  cb.innerHTML=`<div style="font-size:13px;color:var(--ash)">${s>=FREE?'You unlocked free Pan-India express shipping.':`Add ${inr(FREE-s)} more for free Pan-India express shipping`}</div><div class="bar"><div style="width:${pct}%"></div></div>`+
+  cart.map((i,k)=>{const p=byId(i.id);return `<div class="it"><div class="t" style="background-image:url('${img(p,200)}')"></div><div><h4>${p.n}</h4><small>Size ${i.s} · ${inr(p.p)}</small><div class="q"><button data-q="${k}" data-d="-1" aria-label="Decrease">−</button><b>${i.q}</b><button data-q="${k}" data-d="1" aria-label="Increase">+</button><button class="rm" data-rm="${k}">Remove</button></div></div></div>`}).join('')+
+  `${promo?'':`<div class="pc"><input id="pcode" placeholder="Promo code" aria-label="Promo code" autocapitalize="characters"><button class="btn gold" id="papply" type="button">Apply</button></div><div class="hint">Try code FIRST10 for 10% off your first order</div>`}<div style="display:grid;gap:10px;margin-top:18px"><input id="cn" placeholder="Your name (optional)" value="${info.n}"><input id="cc" placeholder="City / Pincode (optional)" value="${info.c}"></div>`;
+  cf.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--ash)"><span>Subtotal</span><span>${inr(s)}</span></div>${promo?`<div class="dl"><span>Discount (${promo}): -${inr(d)}</span><button id="prm">Remove</button></div>`:''}<div class="tot"><span>Payable Total</span><span>${inr(s-d)}</span></div><button class="btn wa" id="cwa"><i data-lucide="message-circle" style="width:16px"></i>Complete Order on WhatsApp (1-Tap)</button><button class="btn ghost" id="cpay">Pay via UPI / Card (Demo Preview)</button>`;
+  icons();
+  $('#cn').oninput=e=>info.n=e.target.value;
+  const ap=()=>{const c=$('#pcode').value.trim().toUpperCase();if(c==='FIRST10'){promo='FIRST10';toast('FIRST10 applied: 10% off');renderCart()}else toast('Invalid code. Try FIRST10')};
+  if($('#papply')){$('#papply').onclick=ap;$('#pcode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ap()}}}
+  if($('#prm'))$('#prm').onclick=()=>{promo=null;renderCart()};$('#cc').oninput=e=>info.c=e.target.value;
+  $('#cwa').onclick=()=>{const s=sub(),d=disc(),t=s-d;waOpen(`Hi Monterow! I'd like to place an order:\n\n${cart.map(i=>{const p=byId(i.id);return `• ${p.n} | Size ${i.s} | Qty ${i.q} | ${inr(p.p*i.q)}`}).join('\n')}\n\nSubtotal: ${inr(s)}\n${promo?`Promo code: ${promo} (-${inr(d)})\n`:''}Total: ${inr(t)} (${s>=FREE?'Free shipping':'Shipping extra'})\nName: ${info.n||'-'}\nCity/Pincode: ${info.c||'-'}\n\nPlease confirm delivery time and payment details.`)};
+  $('#cpay').onclick=()=>{const id='MTR'+Math.floor(100000+Math.random()*900000);cb.innerHTML=`<div class="ok"><i data-lucide="circle-check"></i><h3 class="serif" style="font-size:30px;margin:12px 0 6px">Order confirmed</h3><p style="color:var(--ash)">Demo preview only. No payment was taken.<br>Order ID ${id}<br>${promo?`Promo ${promo} applied: -${inr(disc())} · `:''}Payable ${inr(sub()-disc())}</p></div>`;cf.innerHTML='<button class="btn gold" id="cdone">Done</button>';icons();$('#cdone').onclick=()=>{cart=[];promo=null;upd();closeAll()}};
+}
+$('#cart').addEventListener('click',e=>{
+  const q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+  if(q){const i=cart[q.dataset.q];i.q+=+q.dataset.d;if(i.q<1)cart.splice(q.dataset.q,1);upd();renderCart()}
+  if(r){cart.splice(r.dataset.rm,1);upd();renderCart()}
+});
+
+// B2B
+$$('.tabs[role=tablist] button').forEach(b=>b.onclick=()=>{$$('.tabs[role=tablist] button').forEach(x=>x.classList.toggle('a',x===b));$$('.pt').forEach((u,i)=>u.classList.toggle('a',i==b.dataset.t));const t=b.dataset.t;$$('#ptype button')[t].click()});
+const seg=(sel,fn)=>$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$(sel).children].forEach(x=>x.classList.toggle('a',x===b));fn&&fn()};
+seg('#ptype');seg('#pbr');
+$('#bf').onsubmit=e=>{
+  e.preventDefault();
+  const n=$('#bn').value.trim(),c=$('#bc').value.trim();
+  if(!n||!c){toast('Enter your name and city to continue');(!n?$('#bn'):$('#bc')).focus();return}
+  waOpen(`Hello Monterow Leadership,\n\nNew B2B partner inquiry:\n• Partnership: ${$('#ptype .a').textContent}\n• Bracket: ${$('#pbr .a').textContent}\n• Name: ${n}\n• City: ${c}\n\nPlease share the next steps and a call time.`);
+};
+
+// VIP
+$('#vf').onsubmit=e=>{
+  e.preventDefault();const v=$('#ve').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(v)&&!/^[+\d][\d\s-]{8,}$/.test(v)){toast('Enter a valid email or WhatsApp number');return}
+  $('#vbox').innerHTML='<div class="ok"><i data-lucide="circle-check"></i><h3 class="serif" style="font-size:30px;margin:12px 0 6px">You are on the list</h3><p style="color:var(--ash)">We will alert you before the next drop goes live.</p></div>';icons();
+};
+
+// stores
+const ST=[{n:'Central India Flagship Hub',t:'Flagship Retail',d:'Our flagship experience: the full seasonal range with styling support.'},{n:'North India Dealer Network',t:'Authorized Dealers',d:'Trusted multi-brand partners stocking Monterow across the region.'},{n:'Metro Retail Partner — Ready to Sync',t:'Authorized Dealers',d:'A metro retail partner slot, ready to go live once details are confirmed.'},{n:'Upcoming Franchise Territory',t:'Upcoming Franchise Hubs',d:'An open territory for a franchise partner to build the next Monterow store.'}];
+let sf='All Locations';
+function rs(){$('#sgrid').innerHTML=ST.filter(x=>sf==='All Locations'||x.t===sf).map((x,i)=>`<article class="sc"><span class="sbd">Store Address &amp; Google Maps Pin — Ready to Sync</span><h3 class="serif">${x.n}</h3><div class="fab">${x.t}</div><p>${x.d}</p><div class="sh"><i data-lucide="clock"></i>Store hours: ready to sync</div><button class="btn ghost" data-sq="${i}" style="min-height:44px;margin-top:4px"><i data-lucide="map-pin" style="width:16px"></i>View on Maps / Inquire</button></article>`).join('');icons()}
+rs();
+$('#spills').onclick=e=>{const b=e.target.closest('.pill');if(!b)return;sf=b.dataset.s;$$('#spills .pill').forEach(x=>x.classList.toggle('a',x===b));rs()};
+$('#sgrid').onclick=e=>{const b=e.target.closest('[data-sq]');if(!b)return;const x=ST.filter(y=>sf==='All Locations'||y.t===sf)[b.dataset.sq];waOpen(`Hi Monterow! I'd like the address and Google Maps location for: ${x.n} (${x.t}). Please share store hours too.`)};
+$('#fapply').onclick=()=>{$$('.tabs[role=tablist] button')[1].click()};
+
+// header blur
+const hd=$('#hd'),sc=()=>hd.classList.toggle('s',scrollY>30);addEventListener('scroll',sc,{passive:true});sc();
+
+// animation (content stays visible if GSAP fails)
+icons();
+try{
+  if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    gsap.registerPlugin(ScrollTrigger);
+    const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+    tl.from('#htag',{y:20,opacity:0,duration:.7},.1)
+      .from('#h1 b',{yPercent:110,duration:1,stagger:.12},.25)
+      .from('#hp',{y:20,opacity:0,duration:.7},.75)
+      .from('#hc,#hs',{y:20,opacity:0,duration:.7,stagger:.1},.85)
+      .fromTo('#hbg',{scale:1.18},{scale:1,duration:2.2,ease:'power2.out'},0);
+    gsap.to('#hbg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    $$('.rv').forEach(el=>gsap.from(el,{y:28,opacity:0,duration:.8,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+    setTimeout(()=>{$$('.rv,#htag,#hp').forEach(e=>{if(getComputedStyle(e).opacity<.05)gsap.to(e,{opacity:1,y:0,duration:.4})})},4000);
+  }
+}catch(err){}
+</script>
+</body>
+</html>
